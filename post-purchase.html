@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nach dem Kauf – LaviNova</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo.png">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html"><img src="assets/logo.png" alt="LaviNova Logo"></a>
+      <a href="index.html">Home</a>
+      <a href="store.html">Store</a>
+      <a href="redeem.html">Key einlösen</a>
+      <span class="spacer"></span>
+      <a class="btn" href="https://lavicheats.com/files/categories/" target="_blank" rel="noopener">Weiterleitung</a>
+      <a class="btn primary" href="store.html">Zum Shop</a>
+    </div>
+  </header>
+
+<div class="container" style="max-width:860px">
+  <h2 style="margin:24px 0 10px">Danke für deinen Kauf</h2>
+  <p class="subtitle">Erzeuge jetzt deinen zufälligen Key. Der Key wird lokal gespeichert und kann auf der Seite <b>Key einlösen</b> validiert werden.</p>
+
+  <div class="panel" style="margin-top:16px">
+    <div id="item"></div>
+    <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+      <button class="btn primary" onclick="gen()">🔑 Key generieren</button>
+      <button class="btn" onclick="gotoRedeem()">Key einlösen</button>
+      <a class="btn" href="https://lavicheats.com/files/categories/" target="_blank" rel="noopener">Weiterleitung</a>
+    </div>
+    <div id="out" style="margin-top:14px;font-size:18px"></div>
+  </div>
+</div>
+
+<script src="js/keys.js"></script>
+<script>
+const info = JSON.parse(sessionStorage.getItem('last_purchase')||'null');
+document.getElementById('item').textContent = info ? `${info.qty}× ${info.name} – $${info.price*info.qty}` : 'Kein Produkt gefunden.';
+
+function gen(){
+  if(!info){ alert('Kein Kauf gefunden.'); return; }
+  const k = KeyStore.generate(info.id);
+  document.getElementById('out').innerHTML = `<div class="success">Dein Key: <b>${k}</b></div>`;
+}
+function gotoRedeem(){ location.href='redeem.html'; }
+</script>
+
+  <footer class="footer">
+    <div class="container">© 2025 LaviNova • Neon Theme • Demo-Keys werden lokal gespeichert.</div>
+  </footer>
+</body>
+</html>

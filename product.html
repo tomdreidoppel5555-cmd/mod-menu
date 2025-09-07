@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>LaviNova — Produkt</title>
+<link rel="icon" href="assets/img/logo.png"/>
+<link rel="stylesheet" href="assets/style.css"/>
+<script defer src="assets/app.js"></script>
+</head>
+<body onload="loadProductPage()">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="LaviNova Logo"/>
+      <span>LaviNova</span>
+    </a>
+    <a class="badge" href="index.html">Zurück zum Store</a>
+  </nav>
+
+  <main class="container section">
+    <div class="kv">
+      <div class="card glow" style="height:260px;display:flex;align-items:center;justify-content:center">
+        <div style="text-align:center">
+          <div class="badge">Instant Delivery</div>
+          <h2 id="p-title" style="margin:10px 0 0"></h2>
+          <p id="p-summary" class="notice"></p>
+        </div>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Optionen & Preise</h3>
+        <div id="p-options" class="section" style="padding-top:8px"></div>
+        <p class="notice">Hinweis: Diese Vorlage enthält keine Server‑Logik. Die Key‑Prüfung ist eine lokale Demo.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    © <span id="y"></span> LaviNova
+    <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+  </footer>
+</body>
+</html>

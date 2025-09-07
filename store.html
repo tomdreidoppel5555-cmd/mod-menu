@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store – LaviNova</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo.png">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html"><img src="assets/logo.png" alt="LaviNova Logo"></a>
+      <a href="index.html">Home</a>
+      <a href="store.html">Store</a>
+      <a href="redeem.html">Key einlösen</a>
+      <span class="spacer"></span>
+      <a class="btn" href="https://lavicheats.com/files/categories/" target="_blank" rel="noopener">Weiterleitung</a>
+      <a class="btn primary" href="store.html">Zum Shop</a>
+    </div>
+  </header>
+
+<div class="container">
+  <h2 style="margin:26px 0 12px">Store</h2>
+  <div class="grid" id="store-grid"></div>
+</div>
+
+<script src="js/store-data.js"></script>
+<script>
+const grid = document.getElementById('store-grid');
+grid.innerHTML = PRODUCTS.map(p => `
+  <a class="card" href="product.html?id=${p.id}">
+    <img src="assets/img/${p.img}" alt="${p.name}">
+    <div class="p">
+      <div class="badge">${p.tag}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>${p.name}</div>
+        <div class="price">$${p.price}</div>
+      </div>
+    </div>
+  </a>
+`).join('');
+</script>
+
+  <footer class="footer">
+    <div class="container">© 2025 LaviNova • Neon Theme • Demo-Keys werden lokal gespeichert.</div>
+  </footer>
+</body>
+</html>
